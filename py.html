@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auction Catalog</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background-color: #f9f9f9;
+      color: #222;
+    }
+
+    /* Header */
+    header {
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 50px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    header h1 {
+      font-size: 20px;
+      font-weight: 600;
+    }
+    header nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+    header nav a:hover {
+      color: #0078ff;
+    }
+
+    /* Filter and Sort Bar */
+    .filter-sort {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background: #fff;
+      border-bottom: 1px solid #eee;
+    }
+    .filter-sort select {
+      padding: 8px 12px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    /* Product Grid */
+    .catalog {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      padding: 30px 50px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .image-container {
+      position: relative;
+    }
+
+    .image-container img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: black;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .card-content {
+      padding: 15px 20px 20px;
+    }
+
+    .card-content h3 {
+      margin: 5px 0 10px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .price {
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .price strong {
+      color: #000;
+    }
+
+    .time {
+      font-size: 14px;
+      margin-bottom: 10px;
+      color: #555;
+    }
+
+    .bidding {
+      font-size: 14px;
+      color: #333;
+    }
+
+    .bidding p {
+      margin: 3px 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #fff;
+      border-top: 1px solid #eee;
+      font-size: 14px;
+      color: #777;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+      }
+      .filter-sort {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .catalog {
+        padding: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Auction Store</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Catalog</a>
+      <a href="#">Contact</a>
+      <a href="#">Auction</a>
+    </nav>
+  </header>
+
+  <div class="filter-sort">
+    <div>
+      <label for="filter">Filter:</label>
+      <select id="filter">
+        <option>Availability</option>
+        <option>Price</option>
+      </select>
+    </div>
+    <div>
+      <label for="sort">Sort by:</label>
+      <select id="sort">
+        <option>Alphabetically, A-Z</option>
+        <option>Price: Low to High</option>
+        <option>Price: High to Low</option>
+      </select>
+    </div>
+  </div>
+
+  <section class="catalog">
+    <!-- Product 1 -->
+    <div class="card">
+      <div class="image-container">
+        <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246" alt="Black Leather Bag">
+        <span class="badge">Auction</span>
+      </div>
+      <div class="card-content">
+        <h3>Black Leather Bag</h3>
+        <p class="price"><strong>Current bid:</strong> £168,056.84</p>
+        <p class="price"><strong>Start price:</strong> £16.00</p>
+        <p class="time">Time Remaining: 451 Days, 1 Hour, 1 Minute</p>
+        <div class="bidding">
+          <p>t******st — £168,056.84</p>
+          <p>T*********p — US$225,942.34</p>
+          <p>t******st — £168,006.84</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="card">
+      <div class="image-container">
+        <img src="https://images.unsplash.com/photo-1592878904946-b3cd8b9a9c0b" alt="Blue Silk Tuxedo">
+        <span class="badge">Auction</span>
+      </div>
+      <div class="card-content">
+        <h3>Blue Silk Tuxedo</h3>
+        <p class="price"><strong>Current bid:</strong> £8,110.54</p>
+        <p class="price"><strong>Start price:</strong> £100.00</p>
+        <p class="time">Time Remaining: 136 Days, 18 Hours, 7 Minutes</p>
+        <div class="bidding">
+          <p>h********ia — £8,110.54</p>
+          <p>A********FA — 13,288.28 CAD</p>
+          <p>1 1 — £6,099.98</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="card">
+      <div class="image-container">
+        <img src="https://images.unsplash.com/photo-1521575107034-e0fa0b594529" alt="Chequered Red Shirt">
+        <span class="badge">Auction</span>
+      </div>
+      <div class="card-content">
+        <h3>Chequered Red Shirt</h3>
+        <p class="price"><strong>Current bid:</strong> £617.43</p>
+        <p class="price"><strong>Start price:</strong> £10.00</p>
+        <p class="time">Time Remaining: 451 Days, 1 Hour, 1 Minute</p>
+        <div class="bidding">
+          <p>A*****an — £617.43</p>
+          <p>K**US — US$800.00</p>
+          <p>M******il — 978.6 CAD</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="card">
+      <div class="image-container">
+        <img src="https://images.unsplash.com/photo-1602810318383-e7d2f4b39a3e" alt="Classic Leather Jacket">
+        <span class="badge">Auction</span>
+      </div>
+      <div class="card-content">
+        <h3>Classic Leather Jacket</h3>
+        <p class="price"><strong>Current bid:</strong> US$507.65</p>
+        <p class="price"><strong>Start price:</strong> £17.40</p>
+        <p class="time">Time Remaining: 451 Days, 1 Hour, 1 Minute</p>
+        <div class="bidding">
+          <p>t******sh — US$507.65</p>
+          <p>f*****ar — £351.66</p>
+          <p>t******sh — US$439.47</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Auction Store | Designed by Shyambabu Gupta
+  </footer>
+</body>
+</html>
